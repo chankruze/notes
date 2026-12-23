@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#343a40"/></marker></defs>
+<rect width="1180" height="520" fill="#ffffff"/>
+<text x="590.0" y="38" text-anchor="middle" font-size="24" font-weight="600" fill="#212529">One request, two TLS connections</text>
+<rect x="40" y="110" width="180" height="80" rx="12" fill="#f1f3f5" stroke="#495057" stroke-width="2"/>
+<text x="130.0" y="155.0" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">Browser</text>
+<rect x="470" y="110" width="200" height="80" rx="12" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="570.0" y="155.0" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">Cloudflare edge</text>
+<rect x="920" y="110" width="200" height="80" rx="12" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>
+<text x="1020.0" y="144.0" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">Your server</text>
+<text x="1020.0" y="166.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">(the origin)</text>
+<rect x="40" y="300" width="340" height="100" rx="12" fill="#fff5f5" stroke="#e03131" stroke-width="2"/>
+<text x="210.0" y="333.0" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">Flexible</text>
+<text x="210.0" y="355.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">leg 2 is plain HTTP</text>
+<text x="210.0" y="377.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">not encrypted at all</text>
+<rect x="420" y="300" width="340" height="100" rx="12" fill="#fff4e6" stroke="#e8590c" stroke-width="2"/>
+<text x="590.0" y="333.0" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">Full</text>
+<text x="590.0" y="355.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">leg 2 encrypted, any certificate</text>
+<text x="590.0" y="377.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">(self-signed, expired, forged)</text>
+<rect x="800" y="300" width="340" height="100" rx="12" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="970.0" y="333.0" text-anchor="middle" font-size="17" font-weight="600" fill="#212529">Full (strict)</text>
+<text x="970.0" y="355.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">leg 2 encrypted and checked:</text>
+<text x="970.0" y="377.0" text-anchor="middle" font-size="14" font-weight="400" fill="#212529">public CA or Cloudflare Origin CA</text>
+<line x1="220" y1="150.0" x2="470" y2="150.0" stroke="#343a40" stroke-width="2" marker-end="url(#a)"/>
+<text x="345.0" y="124.0" text-anchor="middle" font-size="13" fill="#495057">Leg 1: Cloudflare&#x27;s own</text>
+<text x="345.0" y="140.0" text-anchor="middle" font-size="13" fill="#495057">edge certificate (public CA)</text>
+<line x1="670" y1="150.0" x2="920" y2="150.0" stroke="#343a40" stroke-width="2" marker-end="url(#a)"/>
+<text x="795.0" y="124.0" text-anchor="middle" font-size="13" fill="#495057">Leg 2: your server&#x27;s</text>
+<text x="795.0" y="140.0" text-anchor="middle" font-size="13" fill="#495057">certificate</text>
+<text x="40" y="460" font-size="14" fill="#495057">The browser only ever sees leg 1. The SSL/TLS mode only decides how Cloudflare treats leg 2,</text>
+<text x="40" y="479" font-size="14" fill="#495057">for every proxied (orange) record in the zone. Grey-cloud records aren&#x27;t affected.</text>
+</svg>
